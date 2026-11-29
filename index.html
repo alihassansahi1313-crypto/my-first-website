@@ -240,6 +240,100 @@ guestForm.addEventListener("submit", function(event) {
 });
 </script>
 
+<!-- AHS AI CHATBOT -->
+<style>
+#ahsChatButton {
+  position:fixed; bottom:20px; right:20px;
+  background:#0757d5; color:white;
+  border:0; border-radius:50px;
+  padding:15px 20px; cursor:pointer;
+  z-index:9999; font-weight:bold;
+}
+#ahsChatBox {
+  display:none; position:fixed;
+  bottom:85px; right:15px;
+  width:320px; max-width:calc(100vw - 30px);
+  height:430px; background:white;
+  border:2px solid #0757d5;
+  border-radius:15px; overflow:hidden;
+  z-index:9999; box-shadow:0 5px 25px #777;
+  font-family:Arial,sans-serif;
+}
+#ahsChatHeader {
+  background:#0757d5; color:white;
+  padding:15px; font-weight:bold;
+  display:flex; justify-content:space-between;
+}
+#ahsChatMessages {
+  height:300px; overflow-y:auto;
+  padding:12px; background:#f4f6fb;
+}
+.ahsMsg {
+  padding:10px; margin:8px 0;
+  border-radius:10px; max-width:85%;
+  overflow-wrap:anywhere;
+}
+.ahsBot {background:#e0eaff; color:#111;}
+.ahsUser {background:#0757d5; color:white; margin-left:auto;}
+#ahsChatForm {display:flex; padding:8px; gap:5px;}
+#ahsChatInput {flex:1; min-width:0; padding:10px; border:1px solid #aaa; border-radius:8px;}
+#ahsChatForm button {background:#0757d5;color:white;border:0;border-radius:8px;padding:10px;}
+</style>
+
+<button id="ahsChatButton" type="button">🤖 Chat with AHS AI</button>
+
+<div id="ahsChatBox">
+  <div id="ahsChatHeader">
+    <span>🤖 AHS AI Assistant</span>
+    <button id="ahsChatClose" type="button" style="background:none;color:white;border:0;font-size:20px;">×</button>
+  </div>
+  <div id="ahsChatMessages" aria-live="polite">
+    <div class="ahsMsg ahsBot">
+      Welcome! I am AHS AI Assistant. How can I help you?
+    </div>
+  </div>
+  <form id="ahsChatForm">
+    <input id="ahsChatInput" placeholder="Type a message..." required>
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+(function(){
+  const button=document.getElementById("ahsChatButton");
+  const box=document.getElementById("ahsChatBox");
+  const close=document.getElementById("ahsChatClose");
+  const form=document.getElementById("ahsChatForm");
+  const input=document.getElementById("ahsChatInput");
+  const messages=document.getElementById("ahsChatMessages");
+
+  button.onclick=()=>box.style.display="block";
+  close.onclick=()=>box.style.display="none";
+
+  function addMessage(text,type){
+    const div=document.createElement("div");
+    div.className="ahsMsg "+type;
+    div.textContent=text;
+    messages.appendChild(div);
+    messages.scrollTop=messages.scrollHeight;
+  }
+
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    const question=input.value.trim();
+    if(!question)return;
+
+    addMessage(question,"ahsUser");
+    input.value="";
+
+    addMessage(
+      "Thanks for your message! The AI service is not connected yet. Please configure a secure AI API to receive intelligent answers.",
+      "ahsBot"
+    );
+  });
+})();
+</script>
+
 </body>
 </html>
 
