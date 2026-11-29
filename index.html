@@ -153,7 +153,29 @@ border-radius:50%; object-fit:cover;">
         <p>+923416506304!</p>
     </div>
 </section>
+<script>
+let count = Number(localStorage.getItem("visits") || 0);
+count++;
+localStorage.setItem("visits", count);
+document.getElementById("visitorCount").innerText = count;
+</script>.visitor-counter {
+  background: linear-gradient(135deg, #063b70, #1597c9);
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin: 25px auto;
+  border-radius: 15px;
+  max-width: 350px;
+}
 
+.visitor-counter h1 {
+  font-size: 45px;
+  margin: 10px;
+}<div class="visitor-counter">
+  <h2>🌍 Website Visitors</h2>
+  <h1 id="visitorCount">Loading...</h1>
+  <p>Thank you for visiting my website!</p>
+</div>
 <footer>
     <p>© 2026 Ali Hassan Sahi | Personal Portfolio</p>
 </footer>
