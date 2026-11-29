@@ -334,6 +334,71 @@ guestForm.addEventListener("submit", function(event) {
 })();
 </script>
 
+<!-- Welcome Animation -->
+<style>
+#welcomeScreen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #06152e, #102b50);
+  color: #ffd700;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 999999;
+  animation: welcomeFade 1.2s ease-in-out;
+}
+
+#welcomeScreen h1 {
+  font-size: 30px;
+  animation: welcomeZoom 1.5s ease-in-out;
+}
+
+#welcomeScreen p {
+  color: white;
+  font-size: 17px;
+}
+
+#welcomeScreen .welcomeName {
+  font-size: 25px;
+  font-weight: bold;
+  margin: 15px;
+}
+
+@keyframes welcomeZoom {
+  from {opacity: 0; transform: scale(.5);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+@keyframes welcomeFade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+
+<div id="welcomeScreen">
+  <h1>✨ WELCOME ✨</h1>
+  <p>WELCOME TO MY PERSONAL WEBSITE</p>
+  <div class="welcomeName">ALI HASSAN SAHI</div>
+  <p>Dream Big • Work Hard • Make History</p>
+  <p>⭐ Loading Your Experience... ⭐</p>
+</div>
+
+<script>
+window.addEventListener("load", function() {
+  setTimeout(function() {
+    const screen = document.getElementById("welcomeScreen");
+    screen.style.transition = "opacity 1s";
+    screen.style.opacity = "0";
+
+    setTimeout(function() {
+      screen.remove();
+    }, 1000);
+  }, 2500);
+});
+</script>
+
 </body>
 </html>
 
