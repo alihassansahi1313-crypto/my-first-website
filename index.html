@@ -191,6 +191,55 @@ document.getElementById("visitorCount").innerText = count;
     <p>I am the President of A.H.S Company.</p>
 </section>
 
+<!-- MY WEBSITE GUESTBOOK -->
+<section id="guestbook" style="padding:30px; margin:20px auto; max-width:650px; background:#f0f4ff; border-radius:15px; text-align:center; color:#222;">
+  <h2>📖 My Guestbook</h2>
+  <p>Leave a message for me!</p>
+
+  <form id="guestbookForm">
+    <input id="guestName" type="text" placeholder="Your Name" required
+      style="width:90%;padding:12px;margin:8px;border-radius:8px;border:1px solid #aaa;">
+
+    <textarea id="guestMessage" placeholder="Write your message..." required
+      style="width:90%;height:100px;padding:12px;margin:8px;border-radius:8px;border:1px solid #aaa;"></textarea>
+
+    <button type="submit" style="padding:12px 25px;background:#1769ff;color:white;border:0;border-radius:8px;cursor:pointer;">
+      Submit Message
+    </button>
+  </form>
+
+  <h3>Visitor Messages</h3>
+  <div id="guestMessages"></div>
+</section>
+
+<script>
+const guestForm = document.getElementById("guestbookForm");
+const messagesArea = document.getElementById("guestMessages");
+
+guestForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("guestName").value.trim();
+  const message = document.getElementById("guestMessage").value.trim();
+
+  if (!name || !message) return;
+
+  const card = document.createElement("div");
+  card.style.cssText = "background:white;padding:12px;margin:10px;border-radius:10px;text-align:left;";
+
+  const heading = document.createElement("strong");
+  heading.textContent = name;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = message;
+
+  card.append(heading, paragraph);
+  messagesArea.prepend(card);
+
+  guestForm.reset();
+});
+</script>
+
 </body>
 </html>
 
